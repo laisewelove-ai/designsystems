@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>@import url('../../../colors_and_type.css');
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{font-family:var(--font-sans);color:var(--wlb-white);background:#2a2640;-webkit-font-smoothing:antialiased;}
+.card{width:700px;padding:24px 28px;display:flex;flex-direction:column;gap:14px;background:#2a2640;color:var(--wlb-white);}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--wlb-orange);}
+.ttl{font-size:20px;font-weight:800;letter-spacing:-.01em;}
+.desc{font-size:12px;line-height:1.45;opacity:.72;margin-top:-2px;max-width:640px;}
+.hl-stage{position:relative;width:644px;min-height:260px;padding:40px 32px;border-radius:10px;background:#1a1626;color:var(--wlb-white);display:flex;align-items:center;justify-content:center;}
+.hl-stage.beige{background:var(--wlb-beige);color:var(--wlb-dark);}
+.hl-stage.orange{background:var(--wlb-orange);color:var(--wlb-white);}
+.hl-stage.lilac{background:var(--wlb-lilac);color:var(--wlb-dark);}
+.cover-stage{position:relative;width:644px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.28);}
+.cover-inner{position:absolute;top:0;left:0;width:1080px;height:1350px;transform:scale(0.5963);transform-origin:top left;}
+.note{font-size:11px;opacity:.5;padding:0 2px;line-height:1.5;font-family:var(--font-mono, monospace);}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="card">
+<div class="lbl">Title · H11 · Lufga Gigante</div>
+<div class="ttl">Lufga Gigante</div>
+<div class="desc">Statement em 4 linhas Lufga Black full-bleed. Gut-punch middle slide.</div>
+<div class="cover-stage"><div class="cover-inner" id="stage"></div></div>
+</div>
+<script type="text/babel" src="../DigitalElements.jsx"></script>
+<script type="text/babel" src="../Highlights.jsx"></script>
+<script type="text/babel" src="../Titles.jsx"></script>
+<script type="text/babel">
+ReactDOM.createRoot(document.getElementById('stage')).render(<div style={{width:'100%',height:'100%',background:'var(--wlb-dark)',padding:'80px 70px',display:'flex',alignItems:'center'}}><H11_LufgaGigante/></div>);
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Instagram Carousel · Titles</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#2a2640;min-height:100vh;}
+  body{font-family:var(--font-sans);color:var(--wlb-white);padding:48px 24px 96px;}
+  .header{text-align:center;margin-bottom:44px;max-width:760px;margin-left:auto;margin-right:auto;}
+  .header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--wlb-lilac);}
+  .header h1{font-size:44px;font-weight:900;margin:10px 0 0;letter-spacing:-.02em;}
+  .header p{color:rgba(255,252,248,.6);margin:10px 0 0;font-size:15px;line-height:1.5;}
+  .back{margin-top:14px;}
+  .back a{color:var(--wlb-orange);font-weight:700;text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--wlb-orange);padding-bottom:2px;}
+  .grid{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;}
+  .card{background:#1E1B2E;border:1px solid rgba(255,252,248,.08);border-radius:14px;padding:28px;}
+  .card .n{font-size:11px;font-weight:700;letter-spacing:.25em;color:var(--wlb-orange);text-transform:uppercase;}
+  .card h3{font-size:22px;margin:6px 0 4px;font-weight:800;letter-spacing:-.01em;}
+  .card p{font-size:12px;color:rgba(255,252,248,.55);margin:0 0 20px;line-height:1.5;}
+  .stage{position:relative;width:100%;aspect-ratio:4/5;background:#0f0c1d;border-radius:10px;overflow:hidden;}
+  .stage-inner{position:absolute;top:0;left:0;width:1080px;height:1350px;transform-origin:top left;padding:140px 60px;}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="header">
+    <div class="eyebrow">Instagram Carousel · Titles</div>
+    <h1>Headline treatments</h1>
+    <p>11 approaches pra construir a headline hero de uma capa. Cada um já combina Lufga + Chalkiez + highlights numa composição pronta. Usa direto ou remix.</p>
+    <div class="back"><a href="index.html">← voltar pro kit</a></div>
+  </div>
+  <div id="root"></div>
+
+<script type="text/babel" src="DigitalElements.jsx"></script>
+<script type="text/babel" src="Highlights.jsx"></script>
+<script type="text/babel" src="Titles.jsx"></script>
+<script type="text/babel">
+function Card({ n, title, desc, children }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const parent = el.parentElement;
+    const resize = () => {
+      const w = parent.clientWidth;
+      el.style.transform = `scale(${w / 1080})`;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, []);
+  return (
+    <div className="card">
+      <div className="n">{n}</div>
+      <h3>{title}</h3>
+      <p>{desc}</p>
+      <div className="stage">
+        <div className="stage-inner" ref={ref}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+const items = [
+  { n:'H·01', t:'Confession', d:'"Eu não X meus Y" — formato clássico da confissão.', c: <H01_Confession/> },
+  { n:'H·02', t:'Contrarian claim', d:'"Todo mundo acha X. Eu acho Y." — hot take estruturada.', c: <H02_Contrarian/> },
+  { n:'H·03', t:'Question', d:'Pergunta direta ao leitor + Chalkiez na palavra-chave.', c: <H03_Question/> },
+  { n:'H·04', t:'Number list', d:'Número gigante como hero + título condensado embaixo.', c: <H04_NumberList/> },
+  { n:'H·05', t:'Instruction', d:'"Como fazer X sem Y" — formato how-to.', c: <H05_Instruction/> },
+  { n:'H·06', t:'Stacked keywords', d:'Lufga big + Chalkiez empilhado embaixo (dupla acentuação).', c: <H06_StackedKeywords/> },
+  { n:'H·07', t:'Circled', d:'Palavra-chave circulada à mão com giz laranja.', c: <H07_Circled/> },
+  { n:'H·08', t:'Washi inline', d:'Washi tape no meio da frase como destaque.', c: <H08_WashiInline/> },
+  { n:'H·09', t:'Time recap', d:'Formato "em X meses eu" — recap temporal.', c: <H09_TimeRecap/> },
+  { n:'H·10', t:'Chalk swash', d:'Blocos laranja alinhados + Chalkiez + swash de giz.', c: <H10_WithChalkSwash/> },
+  { n:'H·11', t:'Lufga giant statement', d:'4 linhas bold, 1 palavra accent, signoff — slide center-piece.', c: <H11_LufgaGiantStatement fontSize={112}/> }
+];
+
+function App() {
+  return (
+    <div className="grid">
+      {items.map((it,i) => (
+        <Card key={i} n={it.n} title={it.t} desc={it.d}>{it.c}</Card>
+      ))}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Instagram Carousel · WLB UI Kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#2a2640;min-height:100vh;}
+  body{font-family:var(--font-sans);color:var(--wlb-white);display:flex;flex-direction:column;align-items:center;padding:40px 20px 80px;}
+  .stage{position:relative;width:540px;height:675px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000;}
+  .cover-inner{position:absolute;inset:0;transform:scale(.5);transform-origin:top left;width:1080px;height:1350px;}
+  .controls{display:flex;align-items:center;gap:24px;margin-top:28px;}
+  .ctrl{width:52px;height:52px;border-radius:999px;border:none;background:var(--wlb-white);color:var(--wlb-dark);font-size:22px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .ctrl:disabled{opacity:.3;cursor:default;}
+  .dots{display:flex;gap:8px;}
+  .dot{width:8px;height:8px;border-radius:999px;background:rgba(255,252,248,.25);}
+  .dot.active{background:var(--wlb-white);width:24px;}
+  .legend{margin-top:24px;font-size:13px;color:rgba(255,252,248,.55);letter-spacing:.1em;text-transform:uppercase;}
+  .header{margin-bottom:30px;text-align:center;}
+  .header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--wlb-lilac-mid);}
+  .header h1{font-size:40px;font-weight:900;margin:8px 0 0;letter-spacing:-.02em;}
+  .header p{color:rgba(255,252,248,.6);margin:8px 0 0;font-size:15px;}
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="header">
+    <div class="eyebrow">Instagram Carousel · UI Kit</div>
+    <h1>We Love Business</h1>
+    <p>6-slide click-through · keyboard ← → or buttons below</p>
+    <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <a href="digital-elements.html" style="color:var(--wlb-white);background:rgba(255,252,248,.08);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,252,248,.12);">20 digital elements →</a>
+      <a href="highlights.html" style="color:var(--wlb-white);background:rgba(255,252,248,.08);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,252,248,.12);">12 highlights →</a>
+      <a href="titles.html" style="color:var(--wlb-white);background:rgba(255,252,248,.08);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,252,248,.12);">11 title styles →</a>
+    </div>
+  </div>
+  <div id="root"></div>
+
+<script type="text/babel" src="Components.jsx"></script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const slides = [
+  { kind: 'photo', props: {
+    photo: '../../assets/photos/laise-03.jpg',
+    prefix: 'Eu não', script: 'comemorei', suffix: 'meus 100mil seguidores',
+    wordmarkVariant: 'pill', darken: .25
+  }},
+  { kind: 'inner', props: {
+    n: 1, title: 'Eu nunca fui de celebrar metas redondas.',
+    body: 'Sempre achei que comemorar antes de consolidar o próximo passo era um jeito de se distrair.',
+    pull: ''
+  }},
+  { kind: 'inner', props: {
+    n: 2, title: 'Mas descobri que não comemorar tem um custo.',
+    body: 'A gente constrói no silêncio, entrega no silêncio, e sem querer passa a existir só no silêncio.',
+    pull: 'o corpo cobra.'
+  }},
+  { kind: 'beige', props: {
+    prefix: 'Agora eu paro.', script: 'Olho', suffix: 'pra trás.',
+    kicker: '3 / 6'
+  }},
+  { kind: 'inner', props: {
+    n: 4, title: 'Faço uma lista do que eu faria de novo.',
+    body: 'E outra do que não faria. Depois mando pra minha equipe e pra minha terapeuta — nessa ordem.',
+    pull: 'rs'
+  }},
+  { kind: 'dark', props: {
+    prefix: 'Você também', script: 'merece', suffix: 'celebrar. salva esse post.',
+    kicker: 'final · 6/6'
+  }}
+];
+
+function Renderer({ s }) {
+  if (s.kind === 'photo') return <CoverPhoto {...s.props}/>;
+  if (s.kind === 'beige') return <CoverBeige {...s.props}/>;
+  if (s.kind === 'dark')  return <CoverDark {...s.props}/>;
+  if (s.kind === 'inner') return <InnerSlide {...s.props}/>;
+  return null;
+}
+
+function App() {
+  const [i, setI] = useState(() => {
+    const saved = parseInt(localStorage.getItem('wlb-carousel-slide') || '0', 10);
+    return isNaN(saved) ? 0 : Math.min(Math.max(saved, 0), slides.length - 1);
+  });
+  useEffect(() => { localStorage.setItem('wlb-carousel-slide', String(i)); }, [i]);
+  useEffect(() => {
+    const h = (e) => {
+      if (e.key === 'ArrowLeft')  setI(v => Math.max(0, v-1));
+      if (e.key === 'ArrowRight') setI(v => Math.min(slides.length-1, v+1));
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+  return (
+    <React.Fragment>
+      <div className="stage">
+        <div className="cover-inner"><Renderer s={slides[i]}/></div>
+      </div>
+      <div className="controls">
+        <button className="ctrl" onClick={() => setI(v => Math.max(0, v-1))} disabled={i===0}>‹</button>
+        <div className="dots">
+          {slides.map((_, k) => <span key={k} className={'dot'+(k===i?' active':'')}/>)}
+        </div>
+        <button className="ctrl" onClick={() => setI(v => Math.min(slides.length-1, v+1))} disabled={i===slides.length-1}>›</button>
+      </div>
+      <div className="legend">{i+1} / {slides.length} · {slides[i].kind}</div>
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

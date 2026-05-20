@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Instagram Carousel · Highlights</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#2a2640;min-height:100vh;}
+  body{font-family:var(--font-sans);color:var(--wlb-white);padding:48px 24px 96px;}
+  .header{text-align:center;margin-bottom:44px;max-width:760px;margin-left:auto;margin-right:auto;}
+  .header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--wlb-lilac);}
+  .header h1{font-size:44px;font-weight:900;margin:10px 0 0;letter-spacing:-.02em;}
+  .header p{color:rgba(255,252,248,.6);margin:10px 0 0;font-size:15px;line-height:1.5;}
+  .back{margin-top:14px;}
+  .back a{color:var(--wlb-orange);font-weight:700;text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--wlb-orange);padding-bottom:2px;}
+  .grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;}
+  .card{background:#1E1B2E;border:1px solid rgba(255,252,248,.08);border-radius:14px;padding:24px;}
+  .card .n{font-size:11px;font-weight:700;letter-spacing:.25em;color:var(--wlb-orange);text-transform:uppercase;}
+  .card h3{font-size:20px;margin:6px 0 2px;font-weight:800;letter-spacing:-.01em;}
+  .card p{font-size:12px;color:rgba(255,252,248,.55);margin:0 0 16px;line-height:1.5;}
+  .demo{background:#0f0c1d;border-radius:8px;padding:28px 22px;min-height:130px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;line-height:1.2;color:var(--wlb-white);letter-spacing:-.02em;text-align:center;flex-wrap:wrap;gap:8px;}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="header">
+    <div class="eyebrow">Instagram Carousel · Highlights</div>
+    <h1>Word-level emphasis</h1>
+    <p>12 treatments para destacar palavras ou frases dentro das headlines: blocos, brackets, marca-texto, washi, chalk underlines, paper tag. Cada um é um wrapper — passe <code style="color:var(--wlb-orange)">children</code> e tune via props.</p>
+    <div class="back"><a href="index.html">← voltar pro kit</a></div>
+  </div>
+  <div id="root"></div>
+
+<script type="text/babel" src="Highlights.jsx"></script>
+<script type="text/babel">
+function Card({ n, title, desc, children }) {
+  return (
+    <div className="card">
+      <div className="n">{n}</div>
+      <h3>{title}</h3>
+      <p>{desc}</p>
+      <div className="demo">{children}</div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div className="grid">
+      <Card n="H·01" title="Block solid" desc="Retângulo preenchido — inverte a cor do texto.">
+        palavras <HL_BlockSolid>normais</HL_BlockSolid> viram destaque
+      </Card>
+      <Card n="H·02" title="Bracket-box" desc="4 marcas de canto + bg translúcido. Sem borda fechada.">
+        é hora de <HL_BracketBox>crescer seu perfil</HL_BracketBox>
+      </Card>
+      <Card n="H·03" title="Marca-texto" desc="Swipe de marca-texto por trás do texto.">
+        isso é <HL_Marcatexto>importante</HL_Marcatexto> demais
+      </Card>
+      <Card n="H·04" title="Double-block" desc="Dois blocos offset criando efeito sombra / 3D.">
+        crescer <HL_DoubleBlock>demais</HL_DoubleBlock>
+      </Card>
+      <Card n="H·05" title="Scribble circle" desc="Círculo desenhado à mão ao redor da palavra.">
+        ficar <HL_ScribbleCircle>grandes</HL_ScribbleCircle>
+      </Card>
+      <Card n="H·06" title="Washi tape" desc="Tape decorativa envolvendo texto.">
+        crescer <HL_WashiTape>demais</HL_WashiTape>
+      </Card>
+      <Card n="H·07" title="Strikethrough" desc="Linha cortando a palavra (aplicada com riscado de chalk).">
+        nunca vou <HL_Strikethrough>desistir</HL_Strikethrough>
+      </Card>
+      <Card n="H·08" title="Underline chalk" desc="Sublinhado ondulado estilo giz sob 1 palavra.">
+        em <HL_UnderlineChalk>janeiro</HL_UnderlineChalk> eu decidi
+      </Card>
+      <Card n="H·09" title="Underline straight" desc="Reto e grosso, sob Lufga. Alto contraste.">
+        foi <HL_UnderlineStraight>rídiculo</HL_UnderlineStraight>
+      </Card>
+      <Card n="H·10" title="Underline dash" desc="Tracejado + seta opcional como 'próximo' indicator.">
+        continua <HL_UnderlineDash width={180}/>
+      </Card>
+      <Card n="H·11" title="Paper tag multiline" desc="Post-it sticky, 2+ linhas, rotacionado.">
+        <HL_PaperTagMultiline lines={['que eu tive','enquanto...']}/>
+      </Card>
+      <Card n="H·12" title="Underline paragraph" desc="Frase inteira sublinhada, multi-linha.">
+        <HL_UnderlineParagraph fontSize={22}>que aconteceu desde que eu comecei a levar a sério.</HL_UnderlineParagraph>
+      </Card>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

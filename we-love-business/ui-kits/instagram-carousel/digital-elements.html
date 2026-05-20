@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Instagram Carousel · Digital Elements Kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#2a2640;min-height:100vh;}
+  body{font-family:var(--font-sans);color:var(--wlb-white);padding:48px 24px 96px;}
+  .header{text-align:center;margin-bottom:44px;max-width:760px;margin-left:auto;margin-right:auto;}
+  .header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--wlb-lilac);}
+  .header h1{font-size:44px;font-weight:900;margin:10px 0 0;letter-spacing:-.02em;}
+  .header p{color:rgba(255,252,248,.6);margin:10px 0 0;font-size:15px;line-height:1.5;}
+  .wrap{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .card{background:#1E1B2E;border:1px solid rgba(255,252,248,.08);border-radius:14px;padding:28px;}
+  .card.full{grid-column:1/-1;}
+  .card .n{font-size:11px;font-weight:700;letter-spacing:.25em;color:var(--wlb-orange);text-transform:uppercase;}
+  .card h3{font-size:22px;margin:6px 0 2px;font-weight:800;letter-spacing:-.01em;}
+  .card p{font-size:13px;color:rgba(255,252,248,.55);margin:0 0 18px;line-height:1.5;}
+  .demo{background:#1E1B2E;border-radius:8px;padding:20px;min-height:120px;
+    display:flex;align-items:center;justify-content:center;
+    background-image:linear-gradient(135deg,#3b3553 25%,transparent 25%,transparent 50%,#3b3553 50%,#3b3553 75%,transparent 75%);
+    background-size:16px 16px;}
+  .demo.photo{background:url(../../assets/photos/laise-04.jpg) center/cover;min-height:200px;position:relative;}
+  .demo.photo::after{content:"";position:absolute;inset:0;background:rgba(30,27,46,.25);pointer-events:none;}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;width:100%;position:relative;z-index:2;}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="header">
+    <div class="eyebrow">Instagram Carousel · Digital Elements</div>
+    <h1>Kit de elementos digitais</h1>
+    <p>Overlays de UI fake (iPhone, Instagram, Safari, Google Calendar) pra colar sobre fotos e criar o visual "captura de tela" dos posts. 12 componentes reutilizáveis.</p>
+  </div>
+  <div id="root"></div>
+
+<script type="text/babel" src="DigitalElements.jsx"></script>
+<script type="text/babel">
+function Card({ n, title, desc, photo, children }) {
+  return (
+    <div className="card">
+      <div className="n">{n}</div>
+      <h3>{title}</h3>
+      <p>{desc}</p>
+      <div className={'demo' + (photo?' photo':'')}>
+        <div className="row">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div className="wrap">
+      <Card n="01" title="iOS Status Bar" desc="Barra do topo com hora, sinal, wifi, bateria. Use sobre qualquer fundo escuro." photo>
+        <div style={{width:'100%'}}><IOSStatusBar time="9:41"/></div>
+      </Card>
+
+      <Card n="02" title="iOS Notification" desc="Notificação push. Configure app, glifo, título, mensagem, timestamp, rotação.">
+        <IOSNotification/>
+        <IOSNotification app="WhatsApp" appColor="#25D366" appGlyph="Wh" title="Mari (time)" message="já viu quanto cresceu??" time="2m" rotate={-2}/>
+      </Card>
+
+      <Card n="03" title="iOS Today / Reminders bar" desc="Cabeçalho de app iOS com leading, título, subtítulo, trailing.">
+        <IOSReminderBar/>
+      </Card>
+
+      <Card n="04" title="iOS Spotlight" desc="Campo de busca com query digitada. Ótimo pra mostrar pergunta de pesquisa.">
+        <IOSSpotlight/>
+      </Card>
+
+      <Card n="05" title="Instagram stats chip" desc="Posts · Followers · Following. Duas variantes: paper (colado) e card (blur)." photo>
+        <IGStatsChip rotate={-3}/>
+        <IGStatsChip posts={124} followers="287k" following={892} variant="card" rotate={4}/>
+      </Card>
+
+      <Card n="06" title="Instagram Story reply" desc="Barra inferior de story: enviar mensagem + reactions." photo>
+        <IGStoryReply/>
+      </Card>
+
+      <Card n="07" title="iMessage bubble" desc="Bolha de conversa. Direção me (azul) ou them (cinza).">
+        <div style={{display:'flex',flexDirection:'column',gap:8,width:'100%',maxWidth:520}}>
+          <IMessageBubble from="them" text="vi seu post novo hoje"/>
+          <IMessageBubble from="me" text="e aí, ficou bom?"/>
+          <IMessageBubble from="them" text="melhor que os ÚLTIMOS. tá no ponto"/>
+        </div>
+      </Card>
+
+      <Card n="08" title="iOS App grid" desc="Fragmento de home screen com ícones de apps. Customize lista livremente." photo>
+        <IOSAppGrid/>
+      </Card>
+
+      <Card n="09" title="Safari URL bar" desc="Barra de endereço com cadeado e URL. Pra teasing de site/curso.">
+        <SafariURLBar url="wlb.com/curso"/>
+      </Card>
+
+      <Card n="10" title="Google Calendar event" desc="Cartão de evento com data, hora, convidados. Pra tutoriais de organização.">
+        <GCalEventCard/>
+      </Card>
+
+      <Card n="11" title="Paper tag / post-it" desc="Papel colado rotacionado. 3 tamanhos. Pra labels e anotações.">
+        <PaperTag text="Ideias ·" rotate={-3} size="md"/>
+        <PaperTag text="viral" rotate={4} size="lg" bg="var(--wlb-lilac)" fg="var(--wlb-dark)"/>
+        <PaperTag text="salva" rotate={-2} size="sm" bg="var(--wlb-orange)" fg="var(--wlb-white)"/>
+      </Card>
+
+      <Card n="12" title="Polaroid frame" desc="Moldura branca com legenda em Chalkiez. Pra collages e recaps mensais.">
+        <Polaroid rotate={-4}/>
+        <Polaroid src="../../assets/photos/laise-05.jpg" caption="fevereiro ·25" rotate={3}/>
+      </Card>
+
+      <Card n="13" title="Scribble circle" desc="Círculo desenhado à mão em volta de palavra gigante (como na capa 'grandes'). Duas passadas pra efeito hand-drawn.">
+        <div style={{position:'relative', padding:'40px 60px'}}>
+          <span style={{fontWeight:900,fontSize:90,color:'var(--wlb-white)',letterSpacing:'-.02em',lineHeight:1,position:'relative',zIndex:2}}>grandes</span>
+          <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center'}}>
+            <ScribbleCircle width={360} height={150} color="var(--wlb-orange)"/>
+          </div>
+        </div>
+      </Card>
+
+      <Card n="14" title="Washi tape" desc="Fita decorativa com bordas irregulares. Pra grifar palavras ou servir de label.">
+        <WashiTape color="var(--wlb-orange)" rotate={-4}>demais</WashiTape>
+        <WashiTape color="var(--wlb-lilac)" rotate={3}>absurdas</WashiTape>
+        <WashiTape color="var(--wlb-lilac-deep)" rotate={-2}>urgente!</WashiTape>
+      </Card>
+
+      <Card n="15" title="Handdrawn underline" desc="Linha desenhada à mão em SVG. Simples ou dupla.">
+        <div style={{display:'flex',flexDirection:'column',gap:20,alignItems:'center'}}>
+          <div style={{position:'relative'}}>
+            <span style={{fontWeight:900,fontSize:60,color:'var(--wlb-white)'}}>janeiro</span>
+            <div style={{position:'absolute',left:0,right:0,bottom:-6}}><Underline width={260} color="var(--wlb-orange)"/></div>
+          </div>
+          <div style={{position:'relative'}}>
+            <span style={{fontWeight:900,fontSize:60,color:'var(--wlb-white)'}}>importante</span>
+            <div style={{position:'absolute',left:0,right:0,bottom:-8}}><Underline width={340} color="var(--wlb-lilac)" style="double"/></div>
+          </div>
+        </div>
+      </Card>
+
+      <Card n="16" title="Chalk swash" desc="Rabisco estilo giz, assinatura curta debaixo de palavra em Chalkiez. 3 variantes: squiggle, stroke, wave.">
+        <div style={{display:'flex',gap:40,alignItems:'center'}}>
+          <div style={{textAlign:'center'}}>
+            <div style={{fontFamily:'var(--font-script)',fontSize:56,color:'var(--wlb-orange)',lineHeight:1}}>desanima</div>
+            <ChalkSwash variant="squiggle" color="var(--wlb-orange)" width={200} height={40}/>
+            <div style={{fontSize:10,opacity:.4,marginTop:4}}>squiggle</div>
+          </div>
+          <div style={{textAlign:'center'}}>
+            <div style={{fontFamily:'var(--font-script)',fontSize:56,color:'var(--wlb-orange)',lineHeight:1}}>sim</div>
+            <ChalkSwash variant="stroke" color="var(--wlb-orange)" width={140} height={40}/>
+            <div style={{fontSize:10,opacity:.4,marginTop:4}}>stroke</div>
+          </div>
+          <div style={{textAlign:'center'}}>
+            <div style={{fontFamily:'var(--font-script)',fontSize:56,color:'var(--wlb-orange)',lineHeight:1}}>fim</div>
+            <ChalkSwash variant="wave" color="var(--wlb-orange)" width={180} height={40}/>
+            <div style={{fontSize:10,opacity:.4,marginTop:4}}>wave</div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
